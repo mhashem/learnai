@@ -1,0 +1,46 @@
+declare module "lab" {
+  /** Something a person or the model said. */
+  export interface Message { type?: "message"; role: "user" | "assistant" | "system"; content: string | { type: string; text?: string }[]; id?: string }
+  /** The model asks for one of your functions. `arguments` is JSON text. */
+  export interface FunctionCall { type: "function_call"; call_id: string; name: string; arguments: string; id?: string }
+  /** Your answer to a function call. `call_id` must match the call. */
+  export interface FunctionCallOutput { type: "function_call_output"; call_id: string; output: string }
+  /** The model's private notes. You can't read them, but send them back with the rest. */
+  export interface Reasoning { type: "reasoning"; id?: string; encrypted_content?: string }
+  /** One entry in the transcript. */
+  export type Item = Message | FunctionCall | FunctionCallOutput | Reasoning;
+
+  /** A function the model may ask for. */
+  export interface Tool { type: "function"; name: string; description: string; parameters: object; strict?: boolean }
+
+  export interface ModelRequest {
+    /** Standing instructions, sent with every request. */
+    instructions?: string;
+    /** The whole conversation so far. The model remembers nothing else. */
+    input: Item[];
+    tools?: Tool[];
+  }
+  export interface ModelResponse {
+    /** What the model produced: messages, function calls, or both. */
+    output: Item[];
+    /** All message text joined together. Empty when the model only asked for a function. */
+    output_text: string;
+    usage?: { input_tokens: number; output_tokens: number; total_tokens: number };
+  }
+
+  /** Sends one request to the model you chose. The page adds the model name and your key. */
+  export function callModel(request: ModelRequest): Promise<ModelResponse>;
+  /** Asks the person in front of the screen. Resolves to true if they approve. */
+  export function askHuman(question: string): Promise<boolean>;
+
+  /** A pretend production system: a checkout service that is failing. */
+  export const world: {
+    status(): Promise<{ release: string; errorRate: number; pool: string }>;
+    /** Throws if the release id does not exist. */
+    release(id: string): Promise<{ id: string; previous: string; deployed: string; changes: string }>;
+    /** The full log. It is long. */
+    logs(): Promise<string>;
+    /** Really changes production. */
+    rollback(): Promise<{ nowRunning: string }>;
+  };
+}

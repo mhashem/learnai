@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Every solution passes its checks, every starting file fails them
+        run: npm test
+      - run: npm run build
+      - run: npm run typecheck
+      - name: The local server starts and answers
+        run: |
+          npm start &
+          curl --fail --silent --retry 10 --retry-delay 1 --retry-connrefused http://localhost:4173/ | grep -q "Harness Lab"
+          curl --fail --silent http://localhost:4173/relay/health
+      # Download this from the run's page to use the site without building it: unzip, then node server.mjs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: harness-lab
+          path: |
+            dist
+            server.mjs
+            README.md

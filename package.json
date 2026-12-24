@@ -1,0 +1,20 @@
+{
+  "name": "harness-lab",
+  "version": "1.0.0",
+  "description": "Learn harness engineering by building an AI agent in the browser",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node build.mjs",
+    "test": "node scripts/test-lessons.mjs",
+    "typecheck": "tsc -p ."
+  },
+  "author": "RxStack",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "monaco-editor": "^0.58.0",
+    "typescript": "^7.1.2"
+  }
+}

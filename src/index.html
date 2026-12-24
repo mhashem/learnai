@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Harness Lab</title>
+<meta name="claude:search" content="An interactive course that teaches developers how AI agents work by building one in the browser. Eleven steps, each with an animated lesson, a TypeScript editor, live runs that show every request and response, and automatic checks. Similar to a coding playground or an interactive tutorial for agent harnesses, tool calling and approval gates.">
+<link rel="icon" href="rxstack-publisher-mark.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <a href="#start" class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" fill="#c8ff2e" d="M14 2H52a8 8 0 0 1 8 8V62H14A10 10 0 0 1 4 52V12A10 10 0 0 1 14 2ZM14.5 49.5H60V56H14.5a3.25 3.25 0 0 1 0-6.5Z"/><path d="M21.5 13.8 45.5 37.8M21.5 37.8 45.5 13.8" stroke="#0e0e0c" stroke-width="6.2" stroke-linecap="round"/><circle cx="33.5" cy="25.8" r="5.6" fill="#c8ff2e"/><circle cx="33.5" cy="25.8" r="2.7" fill="#0e0e0c"/></svg>Harness Lab</a>
+  <nav id="steps" aria-label="Steps"></nav>
+  <a href="#start" class="using" title="Change the model"><span>Model:</span> <b id="using"></b></a>
+</header>
+
+<main id="start">
+  <div class="hero">
+    <div>
+      <h1>Build an AI agent, and see every move it makes</h1>
+      <p>A model can only write text. The program around it, the <b>harness</b>, gives it tools, memory and limits. In eleven short steps you write that program yourself, in TypeScript, right here.</p>
+    </div>
+    <div id="loop"></div>
+  </div>
+  <div class="cols"><section class="pick">
+    <h2>Which model will your agent use?</h2>
+    <div id="providers" role="radiogroup" aria-label="Model provider"></div>
+    <div id="real" hidden>
+      <div id="cannot"><b></b> Pages here aren't allowed to contact other sites, so please don't enter a key. Use the practice model, or run Harness Lab on your own computer, where real models work.</div>
+      <div id="can">
+        <form id="key-form"><label for="key">API key</label><div class="row"><input id="key" type="password" autocomplete="off" spellcheck="false" ><button>Check key</button><button type="button" id="forget" class="quiet">Forget key</button></div></form>
+        <p id="key-note" role="status"></p>
+        <p id="key-about"></p>
+        <div id="model-row" hidden><label for="model">Model</label><select id="model"></select><p>Small models are cheaper, and good enough for every step.</p></div>
+      </div>
+    </div>
+    <button id="go" class="button">Start</button>
+  </section>
+  <section class="path"><h2>What you will build</h2><ol id="outline"></ol></section></div>
+  <footer><img src="rxstack-publisher-logo.svg" alt="RxStack" class="day"><img src="rxstack-publisher-logo-on-dark.svg" alt="RxStack" class="night"><p>From the book <i>Learn Harness Engineering with Real Agents</i>. The checkout incident is retold from Nicole Koenigstein's <i>Harness Engineering</i> (O'Reilly). Your progress and code are saved in this browser.</p></footer>
+</main>
+
+<main id="lab" data-view="lesson" hidden>
+  <div class="views" role="group" aria-label="View"><button data-view-to="lesson">Lesson</button><button data-view-to="code">Code</button><button data-view-to="run">Run</button></div>
+  <article id="lesson">
+    <h1 id="title"></h1><p id="lead"></p>
+    <div id="film"></div>
+    <div id="body"></div>
+    <h2>Your turn</h2><ul id="goals"></ul>
+    <ol id="hints"></ol>
+    <p class="row"><button id="hint" class="quiet"></button></p>
+    <p id="real-note" hidden>In this step the practice model makes a mistake on purpose. A real model may not make it today. To see it happen, switch to the practice model for a run.</p>
+    <div id="finished" hidden><b>You finished all eleven steps.</b> You can now read any agent's source code and know where to look: the loop, the tools, the gate, the record.</div>
+    <p class="row"><a id="next"></a></p>
+  </article>
+  <section id="code" aria-label="Code">
+    <div class="tools"><button id="run" class="button">Run</button><button id="check" class="button second">Check</button><span id="note" role="status"></span><span id="problems"></span><button id="copy" class="quiet">Copy</button><button id="solution" class="quiet">Show solution</button><button id="reset" class="quiet">Start over</button></div>
+    <div id="editor"></div>
+  </section>
+  <section id="output" aria-label="Output">
+    <div class="tabs" role="tablist"><button role="tab" data-tab="run">Your run</button><button role="tab" data-tab="calls">Calls</button><button role="tab" data-tab="console">Console</button><button role="tab" data-tab="checks">Checks</button></div>
+    <div class="pane" data-pane="run">
+      <div id="ask" role="alertdialog" aria-label="Your agent asks" hidden><p></p><button id="yes" class="button">Approve</button><button id="no" class="button second">Decline</button></div>
+      <div id="stage"></div>
+      <label class="task" for="task">What the agent is asked, one message per line<textarea id="task" rows="2" spellcheck="false"></textarea></label>
+    </div>
+    <div class="pane" data-pane="calls" id="calls" hidden></div>
+    <div class="pane" data-pane="console" id="console" hidden></div>
+    <div class="pane" data-pane="checks" id="checks" hidden></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

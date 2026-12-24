@@ -1,0 +1,3 @@
+Monaco Editor (editor and TypeScript worker): MIT License, Copyright (c) Microsoft Corporation. https://github.com/microsoft/monaco-editor
+TypeScript (inside the TypeScript worker): Apache License 2.0, Copyright (c) Microsoft Corporation. https://github.com/microsoft/TypeScript
+Archivo and IBM Plex Mono fonts: SIL Open Font License 1.1. Archivo: Copyright The Archivo Project Authors. IBM Plex: Copyright IBM Corp.
